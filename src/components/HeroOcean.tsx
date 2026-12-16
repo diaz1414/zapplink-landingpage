@@ -388,8 +388,9 @@ void main(){
     col = mix(col * seaTint * 2.6, col * dawnTint * 0.95, exp(-(-rd.y) * 5.0) * 0.75);
   }
   // sun disc + warm bloom — clearly visible rising over the horizon
-  float sunCore = smoothstep(0.9992, 0.99985, mu);
-  float sunHalo = pow(max(mu, 0.0), 1800.0) * 0.9 + pow(max(mu, 0.0), 260.0) * 0.28 + pow(max(mu, 0.0), 24.0) * 0.12;
+  float sunVisible = smoothstep(0.0, 0.007, uSun.y);
+  float sunCore = smoothstep(0.9992, 0.99985, mu) * sunVisible;
+  float sunHalo = (pow(max(mu, 0.0), 1800.0) * 0.9 + pow(max(mu, 0.0), 260.0) * 0.28 + pow(max(mu, 0.0), 24.0) * 0.12) * sunVisible;
   col += vec3(1.0, 0.78, 0.46) * sunCore * 1.6;
   col += vec3(1.0, 0.55, 0.22) * sunHalo * (0.55 + 0.45 * horiz);
   // bright horizon line glow
@@ -642,7 +643,7 @@ export function HeroOcean({ className = '', restartKey = 0 }: HeroOceanProps) {
       const elev = -0.035 + 0.053 * rise;
       sunDir = norm([0, Math.sin(elev), Math.cos(elev)]);
       const safe = norm([0, Math.max(Math.sin(elev), 0.0004), Math.cos(elev)]);
-      const vis = smoothstep(-SUN_R, SUN_R * 0.6, elev);
+      const vis = smoothstep(0.0, 0.009, elev);
       sunCol = sunTransmittance(CAM_H, safe).map((v) => v * vis) as V3;
       sunColC = sunTransmittance(2600, sunDir);
     };
