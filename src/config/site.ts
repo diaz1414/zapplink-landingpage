@@ -8,7 +8,7 @@ export const siteConfig = {
   links: {
     // Set VITE_CLIENT_AREA_URL when the live panel domain is ready.
     clientArea:
-      clientAreaUrl || 'https://freehosting.zapplink.cv',
+      clientAreaUrl || 'https://me.zapplink.cv',
     repository: 'https://github.com/diaz1414',
     developer: 'https://diaww.my.id',
   },
