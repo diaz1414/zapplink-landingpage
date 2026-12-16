@@ -195,7 +195,7 @@ a { color: inherit; text-decoration: none; }
 @keyframes status-pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 12px rgba(255,168,104,.9); } 50% { opacity: .55; box-shadow: 0 0 4px rgba(255,168,104,.5); } }
 @keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 @keyframes hero-clouds-drift { from { background-position: 0 0; } to { background-position: -200% 0; } }
-@keyframes hero-sun-rise { 0%, 62% { top: 78%; transform: translate(-50%, -50%) scale(.72); opacity: 0; } 82% { top: 75.5%; transform: translate(-50%, -50%) scale(.9); opacity: .18; } 100% { top: 72.5%; transform: translate(-50%, -50%) scale(1); opacity: .92; } }
+@keyframes hero-sun-rise { 0%, 62% { top: 78%; transform: translate(-50%, -50%) scale(.72); opacity: 0; } 82% { top: 74.5%; transform: translate(-50%, -50%) scale(.9); opacity: 0; } 100% { top: 72.5%; transform: translate(-50%, -50%) scale(1); opacity: .92; } }
 @keyframes hero-water-shimmer { from { background-position: 0 0, 0 0; } to { background-position: 0 72px, 0 0; } }
 @keyframes hero-balloon-drift { from { left: -10%; } to { left: 108%; } }
 @keyframes hero-balloon-bob { 0%, 100% { margin-top: 0; } 50% { margin-top: -8px; } }
